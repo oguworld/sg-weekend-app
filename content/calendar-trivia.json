@@ -1,6 +1,550 @@
 {
   "note": "祝日・行事の文化的な背景解説(設計書263)。手書きのコンテンツのためdata/外(git管理)。triviaKeyはdata/sg/calendar-events.jsonのitemから参照される、年をまたいで不変な安定キー。各ページのimageはUnsplashの完全なURL(ローカルファイルではない)。pages[0]のtitleは持たせない(クライアント側でモードに応じて「今日は〇〇です」/「〇〇とは」を動的生成する)。構成は基本4ページ: 1=今日は何の日か、2=もう少し掘り下げた説明、3=誰かに話したくなるようなトリビア(「知ってました?」)、4=シンガポールでの過ごし方・現地ならではの視点。モーダルの表示サイズは文章量によらず一定にする(app.cssの.trivia-modal参照)。",
   "entries": {
+    "sg-holiday-newyear": {
+      "pages": [
+        {
+          "body": "1月1日、新しい年の始まりを祝う日。シンガポールでも祝日に指定されており、前夜(12/31)にはマリーナベイでカウントダウン花火が打ち上がります。",
+          "image": "https://images.unsplash.com/photo-1587664122607-d7313901b52c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDJ8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "多民族国家ならではの「新年」",
+          "body": "グレゴリオ暦の1月1日を新年とする祝い方は世界共通ですが、多民族国家のシンガポールでは、旧正月(チャイニーズ・ニューイヤー)やハリラヤなど、民族ごとの「新年」も別途祝われます。1月1日はその中でも国の暦としての新年です。",
+          "image": "https://images.unsplash.com/photo-1790113826302-8dd06e232102?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDN8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "マリーナベイのカウントダウン花火は、例年数十万人規模の人出で賑わう、シンガポール最大級の年越しイベントのひとつ。有料の観覧エリアも用意されています。",
+          "image": "https://images.unsplash.com/photo-1767321160174-c4d875563566?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDR8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "カウントダウンはマリーナベイ周辺が定番ですが、混雑を避けたいなら、各地のルーフトップバーやホテルから遠目に花火を楽しむのもおすすめです。",
+          "image": "https://images.unsplash.com/photo-1641995400229-f6f61b349a05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDR8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-holiday-cny": {
+      "pages": [
+        {
+          "body": "旧暦の正月を祝う、中華系コミュニティ最大の行事。シンガポールでは2日間の祝日になっており、街は赤と金で彩られます。",
+          "image": "https://images.unsplash.com/photo-1769536646070-bf098663d274?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDV8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "「年」という怪物の伝説",
+          "body": "旧正月の起源は、中国の伝説に由来するとされます。「年(ニェン)」という怪物を、爆竹の音と赤い色で追い払ったという言い伝えが、爆竹や赤い飾りを使う習慣の由来とされています。",
+          "image": "https://images.unsplash.com/photo-1612201598945-f66a763965bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDV8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "お年玉にあたる「紅包(ホンバオ)」は、シンガポールでは未婚の人が既婚者から受け取る習慣。結婚するまでは何歳でももらえるため、独身であることのちょっとした役得とも言われます。",
+          "image": "https://images.unsplash.com/photo-1625165406821-544b00fde1b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDZ8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "チャイナタウンの夜市やマリーナベイのリバーホンバオ(光の展示)は必見。旧正月期間中は多くの店が数日間休業するので、外食・買い物の予定は早めの確認がおすすめです。",
+          "image": "https://images.unsplash.com/photo-1666614562469-8db792a5a8f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDZ8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-holiday-good-friday": {
+      "pages": [
+        {
+          "body": "キリストの受難(十字架にかけられた日)を偲ぶ、キリスト教の重要な記念日。シンガポールでも祝日に指定されています。",
+          "image": "https://images.unsplash.com/photo-1557922094-7f622a07c68a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDd8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "日付が毎年変わる「移動祝日」",
+          "body": "復活祭(イースター)の直前の金曜日にあたり、日付は年によって変動します。多くの教会でミサや祈りの集会が行われ、静かに過ごす一日とされています。",
+          "image": "https://images.unsplash.com/photo-1494870703355-d05125562171?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDh8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "イエスの受難・死を悼む日なのに「グッド(良い)」フライデーという名前は不思議に思われがち。この「グッド」は古英語で「神聖な」を意味する言葉に由来するという説が有力です。",
+          "image": "https://images.unsplash.com/photo-1542669367-c5d56c4a97f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDh8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "セント・アンドリューズ大聖堂をはじめ、市内の主要な教会でミサが行われます。信者でなくても、建築や雰囲気を楽しみに訪れる人も多いです。",
+          "image": "https://images.unsplash.com/photo-1720941001756-d53422b6381b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDl8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-holiday-labour-day": {
+      "pages": [
+        {
+          "body": "5月1日、世界各地で祝われる「労働者の日(メーデー)」。シンガポールでも祝日で、労働者の貢献を称える日です。",
+          "image": "https://images.unsplash.com/photo-1742416578654-f6e3bcd48545?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MDl8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "8時間労働制を求めた運動がルーツ",
+          "body": "起源は19世紀末のアメリカでの8時間労働制を求める労働運動に遡るとされ、今では世界80か国以上で祝日になっています。シンガポールでは全国労働組合会議(NTUC)が記念式典を開催します。",
+          "image": "https://images.unsplash.com/photo-1788924646024-e81957045387?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTB8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "シンガポールのメーデー集会では、毎年その年の労働政策の重点テーマが発表されるのが恒例。政府・労組・経営者団体の「三者協調」はシンガポール経済モデルの特徴のひとつとされています。",
+          "image": "https://images.unsplash.com/photo-1766997783296-3f38ac8719b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MjF8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "祝日として、多くの人が休みを取ってレジャーや旅行に出かける日。ロングウィークエンドになる年は航空券やホテルが混み合うので、計画は早めがおすすめです。",
+          "image": "https://images.unsplash.com/photo-1752338628366-cd7c4463ca95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTF8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-holiday-vesak": {
+      "pages": [
+        {
+          "body": "お釈迦様の誕生・悟り・入滅を記念する、仏教の重要な祝日。シンガポールでは祝日に指定されています。",
+          "image": "https://images.unsplash.com/photo-1745775817126-3049d74f76d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTJ8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "国によって異なる日付と呼び方",
+          "body": "日付は旧暦(太陰暦)の4月15日に基づくため、グレゴリオ暦では毎年変動します。東南アジア各国で祝われますが、国によって日付や呼び方(ウェーサーカ祭等)が異なります。",
+          "image": "https://images.unsplash.com/photo-1638544617762-908958803e41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTJ8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "この日は「放生会」といって、鳥や魚などの生き物を自然に放つ儀式を行う寺院もあります。生き物を解放することで功徳を積むという考えに基づく習慣です。",
+          "image": "https://images.unsplash.com/photo-1709218356998-099eb7a07aa0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTN8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "チャイナタウンやブギスエリアの仏教寺院では、灯籠や花で彩られた境内を見学できます。夜には提灯行列が行われる寺院もあるので、訪れるなら夕方以降がおすすめです。",
+          "image": "https://images.unsplash.com/photo-1628304902159-5abedcf832a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTN8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-holiday-national-day": {
+      "pages": [
+        {
+          "body": "8月9日、シンガポールの独立を祝う最大の祝日。街中が赤と白の国旗で彩られます。",
+          "image": "https://images.unsplash.com/photo-1611639912424-e8ea3663b1fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTR8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "1965年8月9日の分離独立",
+          "body": "1965年8月9日、シンガポールはマレーシア連邦から分離独立しました。当時の初代首相が涙ながらに独立を発表した記者会見は、今も歴史的瞬間として語り継がれています。",
+          "image": "https://images.unsplash.com/photo-1793687339263-4167dbb0d7bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTR8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "独立当初、シンガポールには天然資源も無く、生き残れるか疑問視する声も多かったと言われます。そこから数十年でアジア有数の金融・貿易拠点に成長したことは「シンガポールの奇跡」とも呼ばれます。",
+          "image": "https://images.unsplash.com/photo-1740974509043-10e9de6fb6ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTV8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "ナショナル・デー・パレード(NDP)はマリーナベイ等で開催され、チケットは抽選制で在住者も応募可能。当日はテレビ中継を見ながら家で過ごすのも定番です。",
+          "image": "https://images.unsplash.com/photo-1694422671701-925d63b6bc01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTV8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-festival-mid-autumn": {
+      "pages": [
+        {
+          "body": "満月を愛でながら月餅を食べる、中華系コミュニティの伝統行事。旧暦8月15日に祝われます。",
+          "image": "https://images.unsplash.com/photo-1667842645536-7b95a08e1b81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTJ8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "月の女神「嫦娥」の伝説",
+          "body": "起源には諸説ありますが、満月を豊作・団欒の象徴として祝う収穫祭的な意味合いが古くからあったとされます。月に住むとされる仙女「嫦娥(じょうが)」の伝説もよく語られます。",
+          "image": "https://images.unsplash.com/photo-1770773462200-c20cf187eb8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTN8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "伝統的な月餅は1個で茶碗3杯分のご飯に匹敵するほど高カロリー。近年はアイスクリーム月餅やスノースキン月餅など、現代風にアレンジされた商品も人気です。",
+          "image": "https://images.unsplash.com/photo-1726568948497-ee41ebfbb2ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTN8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "チャイナタウンには提灯のイルミネーションが灯り、子どもたちが手持ちランタンを持って歩く光景が風物詩。夜に訪れるのがおすすめです。",
+          "image": "https://images.unsplash.com/photo-1509794384413-7641022aa755?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTR8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-festival-chap-goh-mei": {
+      "pages": [
+        {
+          "body": "旧正月から数えて15日目、旧正月シーズンの締めくくりとなる「元宵節」。提灯を飾り、白玉団子(湯圓)を食べて祝います。",
+          "image": "https://images.unsplash.com/photo-1638883406414-311fa551f6f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTV8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "みかん投げの良縁祈願",
+          "body": "シンガポール・マレーシアでは「チャップゴーメー」とも呼ばれ、かつては未婚女性がみかんを川や海に投げ、良縁を願う習慣があったとされます。今も一部で行われている伝統です。",
+          "image": "https://images.unsplash.com/photo-1789153506147-928f4ca410de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTV8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "元々は旧正月の一連の行事の最終日という位置づけですが、シンガポールでは独立した祝日ではなく、平日の中の記念日として静かに祝われることが多いです。",
+          "image": "https://images.unsplash.com/photo-1545217431-172646ec8de6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTZ8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "チャイナタウンでは、旧正月期間を締めくくる最後の提灯ディスプレイが見られることがあります。甘い白玉団子「湯圓」を食べて過ごすのが定番です。",
+          "image": "https://images.unsplash.com/photo-1774280778853-3d08a2d5e129?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTZ8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-festival-qingming": {
+      "pages": [
+        {
+          "body": "祖先の墓参りをして供養する、中華系の伝統行事「清明節」。春分から数えて15日目頃にあたります。",
+          "image": "https://images.unsplash.com/photo-1768802871088-8fee9792c3d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTd8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "2000年以上続く慣習",
+          "body": "起源は2000年以上前の中国の慣習に遡るとされ、家族で墓地を訪れ、墓を掃除し、線香や供物を捧げて祖先を敬う日とされています。",
+          "image": "https://images.unsplash.com/photo-1654659849142-cd35cbee3863?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTd8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "シンガポールでは土地が限られるため、多くの人が遺骨を納骨堂に安置しています。清明節の時期は納骨堂や火葬場が大変混雑し、入場に時間制限が設けられることもあります。",
+          "image": "https://images.unsplash.com/photo-1661006117166-6227bfc9c8b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTh8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "シンガポールでは祝日ではなく、多くの人が通常通り仕事をしながら、週末などに合わせて墓参りを行います。特別なお出かけスポットがあるわけではない、家族の行事です。",
+          "image": "https://images.unsplash.com/photo-1768802871088-8fee9792c3d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTd8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-festival-dragon-boat": {
+      "pages": [
+        {
+          "body": "ちまき(肉粽)を食べ、ドラゴンボートレースが開催される「端午節」。旧暦5月5日に祝われます。",
+          "image": "https://images.unsplash.com/photo-1718004297819-18f320e056ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTh8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "詩人・屈原の伝説",
+          "body": "起源は、紀元前の中国の詩人・政治家「屈原」が入水自殺した際、人々が彼の遺体を魚から守るためにちまきを川に投げ入れ、ドラゴンボートで川を漕ぎ回ったという伝説に由来するとされています。",
+          "image": "https://images.unsplash.com/photo-1781873605812-3cea8bb65de8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MTl8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "シンガポールではこの時期、マリーナ・リザーバーなどで国際ドラゴンボートレースが開催され、世界各国のチームが参加する、見応えのある国際色豊かなイベントになっています。",
+          "image": "https://images.unsplash.com/photo-1724211670695-1d5ed9f7b3f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MjV8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "肉粽(バクザン)は、もち米や豚肉、しいたけなどを竹の葉で包んで蒸した料理。この時期はホーカーセンターや専門店で季節限定の肉粽が並びます。",
+          "image": "https://images.unsplash.com/photo-1770911066463-c822907a9671?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc5MjB8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-festival-thaipusam": {
+      "pages": [
+        {
+          "body": "ヒンドゥー教の苦行の祭り「タイプーサム」。信者が身体に金属の串を刺した飾り「カヴァディ」を担ぎ、寺院から寺院へと練り歩きます。",
+          "image": "https://images.unsplash.com/photo-1773563026624-bb3b40af7e7f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTgwMDB8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "戦の神ムルガンの伝説",
+          "body": "戦の神ムルガン神が悪魔を討伐した伝説にちなむ祭りとされ、信者は願掛けや感謝のしるしとして、自らの身体に苦行を課します。タミル系コミュニティにとって重要な宗教行事です。",
+          "image": "https://images.unsplash.com/photo-1499101451337-2375b0b466fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTgwMDJ8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "カヴァディを担ぐ信者の多くは、数週間前から菜食や瞑想で体を清めて本番に臨みます。串を刺しても出血がほとんど無いのは、祈りによるトランス状態で痛みを感じにくくなるためと言われています。",
+          "image": "https://images.unsplash.com/photo-1675575275909-15f6942493e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTgwMDF8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "スリ・スリニヴァサ・ペルマル寺院からスリ・タンダユタパニ寺院までの道のりを、信者が裸足で練り歩きます。沿道から見学する場合は早朝からの観覧がおすすめです。",
+          "image": "https://images.unsplash.com/photo-1782645598141-16a9e8128a1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTgwMDJ8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-festival-pongal": {
+      "pages": [
+        {
+          "body": "南インド・タミル系コミュニティの収穫祭「ポンガル」。新米と牛乳、砂糖で作る料理「ポンガル」を炊き、神々に感謝を捧げます。",
+          "image": "https://images.unsplash.com/photo-1743517894265-c86ab035adef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTgwMDN8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "太陽神への感謝祭",
+          "body": "太陽神スーリヤに感謝を捧げる4日間の祭りで、収穫への感謝と繁栄を願う意味があります。名前の由来となった料理「ポンガル」は、土鍋で炊いた米があふれ出る様子が縁起が良いとされます。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "牛もこの祭りの大切な存在。「マートゥ・ポンガル」と呼ばれる日には、家畜の牛を洗い、花で飾り付けて感謝する習慣があります。",
+          "image": "https://images.unsplash.com/photo-1784815039066-be847d0d3bc4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTgwMDR8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "リトルインディアでは、期間中、飾り付けや特設マーケットで賑わいます。土鍋でポンガルを炊くデモンストレーションが見られることもあります。",
+          "image": "https://images.unsplash.com/photo-1553184146-792fb3170c3f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTgwMDV8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-festival-puthandu": {
+      "pages": [
+        {
+          "body": "タミル暦の新年を祝う「プタンドゥ(タミル正月)」。4月中旬、西洋の暦でいう春にあたる時期に祝われます。",
+          "image": "https://images.unsplash.com/photo-1736167138486-d7666019fc7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTgwMDV8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "縁起物を飾る「カニ」の習慣",
+          "body": "伝統的に、新年の朝一番に縁起物(果物・花・金など)を並べた「カニ」と呼ばれる飾りを目にすることで、一年の繁栄を願う習慣があります。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "南インドでは地域によって新年の呼び方が異なり、タミル・ナードゥ州では「プタンドゥ」、他の地域では別の名前で呼ばれることも。シンガポールのタミル系コミュニティは主にタミル・ナードゥ系がルーツです。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "リトルインディアの寺院では特別な礼拝が行われます。新しい服を着て新年を迎える習慣もあり、家庭では特別な料理が振る舞われます。"
+        }
+      ]
+    },
+    "sg-festival-navaratri": {
+      "pages": [
+        {
+          "body": "9日間にわたって女神を讃えるヒンドゥー教の祭り「ナヴラートリ」。「ナヴァ」は9、「ラートリ」は夜を意味します。"
+        },
+        {
+          "title": "女神ドゥルガーの勝利",
+          "body": "女神ドゥルガーが悪魔マヒシャースラを討伐した物語にちなむ祭りとされ、3人の女神(ドゥルガー・ラクシュミー・サラスワティ)をそれぞれ3日間ずつ讃えます。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "北インドではガルバやダンディヤと呼ばれる伝統舞踊を踊って祝う地域もありますが、南インド系が多いシンガポールでは、寺院での礼拝や断食を中心に静かに祝われることが多いです。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "リトルインディアの寺院では特別な装飾や礼拝が行われます。最終日はビジャヤダシャミ(ダシャラー)と呼ばれ、善が悪に勝利したことを祝う日として締めくくられます。"
+        }
+      ]
+    },
+    "sg-festival-total-defence": {
+      "pages": [
+        {
+          "body": "2月15日、「全面防衛の日」。1942年にシンガポールが陥落した日にちなみ、国の防衛について考える記念日です。"
+        },
+        {
+          "title": "「全面防衛」という考え方",
+          "body": "1942年2月15日、イギリス統治下のシンガポールは占領され、改称されました。この歴史を教訓に、国防・市民防衛・経済・社会・心理・デジタルの6つの柱からなる「全面防衛」の概念が1984年に導入されました。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "正午にはサイレンが鳴らされ、国民に防衛への意識を呼びかけます。学校ではこの日に合わせた防衛教育プログラムが行われることもあります。",
+          "image": "https://images.unsplash.com/photo-1793687339263-4167dbb0d7bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTR8&ixlib=rb-4.1.0&q=80&w=1080"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "フォート・カニングやチャンギ博物館など、当時の歴史を学べる資料館が各地にあります。歴史に関心があれば訪れてみるのもおすすめです。"
+        }
+      ]
+    },
+    "sg-festival-racial-harmony": {
+      "pages": [
+        {
+          "body": "7月21日、人種間の調和を祝い、多民族社会の大切さを再認識する日「人種融和の日」。"
+        },
+        {
+          "title": "1964年の教訓から生まれた記念日",
+          "body": "1964年7月21日に発生した人種間の衝突を教訓に制定されました。二度と同じ悲劇を繰り返さないという誓いを込めた記念日です。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "学校ではこの日、生徒が各民族の民族衣装を着て登校する習慣があります。中華系・マレー系・インド系など、それぞれの文化を体験する催しが行われることも。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "レストランやイベントで、普段はあまり馴染みのない他民族の料理や文化に触れてみるのもおすすめの過ごし方です。"
+        }
+      ]
+    },
+    "sg-festival-ndp": {
+      "pages": [
+        {
+          "body": "建国記念日(8月9日)に合わせて開催される、シンガポール最大規模の国家的式典「ナショナル・デー・パレード(NDP)」。"
+        },
+        {
+          "title": "会場を変えながら60年近い歴史",
+          "body": "1966年の第1回開催以来、会場は国立競技場やパダン、マリーナベイ沿岸など、年によって変わってきました。軍のパフォーマンスやジェット機の編隊飛行、花火などが見どころです。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "NDPのチケットは抽選制で、シンガポール市民・PRだけでなく、実は在住者(就労ビザ保持者等)も応募できることがあまり知られていません。本番前には夜間にリハーサルが行われ、花火を本番さながらに見られることもあります。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "チケットが当たらなくても、国営放送やオンラインで生中継が見られます。当日は各地で花火が打ち上がるので、屋外から眺めるのもおすすめです。",
+          "image": "https://images.unsplash.com/photo-1694422671701-925d63b6bc01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5ODMwNjB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTQ5NTc4MTV8&ixlib=rb-4.1.0&q=80&w=1080"
+        }
+      ]
+    },
+    "sg-festival-chingay": {
+      "pages": [
+        {
+          "body": "旧正月明けの週末に開催される、アジア最大級のストリートパレード「チンゲイ・パレード」。色とりどりの山車やパフォーマーが練り歩きます。"
+        },
+        {
+          "title": "寺院の神輿行列から国民的祭典へ",
+          "body": "「チンゲイ」は福建語で「衣装の芸術」を意味し、元々は寺院の神輿行列として始まったとされます。1973年からは複数民族・多国籍のパフォーマーが参加する、国を代表する祭典に発展しました。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "毎年異なるテーマが設定され、海外からのパフォーマンスチームも多数参加。ナイトパレードとして行われ、花火やライトアップも見どころです。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "会場周辺は大変混雑するため、チケット(有料観覧席)を事前に確保しておくのがおすすめ。無料エリアからも雰囲気は楽しめます。"
+        }
+      ]
+    },
+    "sg-festival-f1": {
+      "pages": [
+        {
+          "body": "マリーナベイ周辺の公道を使った、世界で数少ない「ナイトレース」が開催されるF1シンガポールGP。"
+        },
+        {
+          "title": "F1史上初のナイトレース",
+          "body": "2008年に開幕した、F1史上初のナイトレース。昼間の酷暑を避けるため、夜間開催が採用されました。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "公道を照らす照明の明るさは昼間のサッカースタジアム以上とも言われ、沿道の建物を傷めないよう設計された特殊な照明システムが使われています。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "レース期間中はマリーナベイ周辺で大規模な交通規制・歩行者規制があります。チケットがなくても、周辺の屋上バーやレストランから観戦できるスポットもあります。"
+        }
+      ]
+    },
+    "sg-festival-svns": {
+      "pages": [
+        {
+          "body": "世界トップクラスのラグビー7人制国際大会「HSBC SVNS シンガポール」。1試合わずか14分のスピード感あふれる競技です。"
+        },
+        {
+          "title": "リオ五輪で脚光を浴びた7人制",
+          "body": "7人制ラグビーは2016年リオ五輪から正式種目に採用され、世界的な人気が急上昇。シンガポール大会は国立競技場で開催される、アジアを代表するSVNSシリーズの一戦です。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "通常の15人制ラグビーより少人数・短時間のため、広いフィールドをより速いスピードで駆け抜ける展開が特徴。観客の熱狂的なコスプレ参加も名物のひとつです。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "試合観戦だけでなく、会場周辺で開催される音楽やフードのイベントも含めて、1日がかりで楽しむファンが多いイベントです。"
+        }
+      ]
+    },
+    "sg-festival-zoukout": {
+      "pages": [
+        {
+          "body": "セントーサ島のビーチを舞台に開催される、東南アジア最大級の野外音楽フェス「ズークアウト」。"
+        },
+        {
+          "title": "老舗クラブ発、2000年開始の歴史",
+          "body": "シンガポールの老舗クラブ「Zouk」が主催し、2000年にスタート。世界的に著名なDJ・アーティストが出演する、2日間にわたる野外ダンスミュージックの祭典です。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "開催地のシロソビーチは、会場全体が屋外のクラブに変身。日没から朝方近くまで続くステージもあり、国内外から多くの音楽ファンが集まります。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "チケットは早期完売することが多いので、参加予定なら早めの購入がおすすめ。セントーサ島への移動手段(モノレール・ケーブルカー等)の混雑にも注意が必要です。"
+        }
+      ]
+    },
+    "sg-festival-fintech": {
+      "pages": [
+        {
+          "body": "世界最大級のフィンテック関連イベント「シンガポールFinTechフェスティバル」。金融とテクノロジーの融合をテーマに、世界中から関係者が集まります。"
+        },
+        {
+          "title": "MAS主催、世界最大規模へ成長",
+          "body": "2016年に始まり、シンガポール金融管理局(MAS)が主催。今では世界最大規模のフィンテックイベントに成長し、数万人規模の来場者を集めます。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "開催期間中は世界各国からの金融関係者の来星が集中するため、周辺エリアのホテル代が普段より高騰しやすいのが、地元ではちょっとした風物詩になっています。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "一般向けの入場は限定的ですが、関連する展示やイベントが街中で開催されることも。金融業界で働いている人にとっては人脈作りの絶好の機会です。"
+        }
+      ]
+    },
+    "sg-festival-token2049": {
+      "pages": [
+        {
+          "body": "暗号資産(仮想通貨)・Web3業界最大級のカンファレンス「TOKEN2049」。世界中から業界関係者が集結します。"
+        },
+        {
+          "title": "名前の由来は「建国100周年」?",
+          "body": "2049年、つまりシンガポール建国100周年にちなんだ名前だとする説があり、暗号資産業界の長期的な未来を見据えたイベント名とされています。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "会場周辺だけでなく、期間中はシンガポール中のバー・レストランで関連の非公式イベント(サイドイベント)が多数開催され、街全体がクリプト業界の人で賑わうのが特徴です。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "一般の入場チケットは高額なことが多いですが、サイドイベントには無料・安価で参加できるものも。業界に関心があれば調べてみる価値があります。"
+        }
+      ]
+    },
+    "sg-festival-airshow": {
+      "pages": [
+        {
+          "body": "アジア最大級の航空宇宙産業の見本市「シンガポール・エアショー」。2年に1度、チャンギ・エキシビション・センターで開催されます。"
+        },
+        {
+          "title": "1981年開始、フライトデモが名物",
+          "body": "1981年に始まった歴史あるイベントで、世界中の航空機メーカー・防衛関連企業が最新技術を展示。戦闘機やエアバスなどの大型機によるフライトデモンストレーションも名物です。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "商談目的のビジネスデーに加えて、週末には一般公開日が設けられ、家族連れでも迫力満点の航空ショーを楽しめます。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "チャンギ空港に近いため、飛行機好きには特におすすめ。暑い屋外での観覧になるので、日焼け対策・水分補給は必須です。"
+        }
+      ]
+    },
+    "sg-festival-shangri-la-dialogue": {
+      "pages": [
+        {
+          "body": "アジア太平洋地域の安全保障について各国の防衛関係者が議論する国際会議「シャングリラ・ダイアログ」。シャングリラホテルで開催されることが名前の由来です。"
+        },
+        {
+          "title": "2002年創設、アジア最大級の安保フォーラム",
+          "body": "2002年に英国のシンクタンク国際戦略研究所(IISS)が創設。各国の国防相や軍高官が一堂に会する、アジア最大級の安全保障フォーラムとして知られています。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "会議そのものは非公開のセッションが多いものの、各国代表の発言は国際ニュースで大きく報じられ、地域の外交関係を占う重要な場とされています。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "一般の人が参加する機会は少ないイベントですが、開催期間中はシャングリラホテル周辺の警備が強化されるため、近くを通る際は気に留めておくとよいでしょう。"
+        }
+      ]
+    },
+    "sg-festival-sj60-jas": {
+      "pages": [
+        {
+          "body": "日本・シンガポール国交60周年(SJ60)を記念した、日本人会(JAS)のオープンハウス。普段は会員制の施設を、この日は広く一般公開します。"
+        },
+        {
+          "title": "1915年創立、歴史ある日本人会",
+          "body": "日本人会(Japan Association, Singapore)は1915年創立の歴史ある団体で、現在の120 Adam Roadの施設には、図書館・体育館・プール・日本食レストランなどが揃います。SJ60を機に、施設や活動を地域に紹介する機会として開催されます。"
+        },
+        {
+          "title": "誰かに話したくなる話",
+          "body": "普段は会員以外立ち入りが制限されるエリアも見学できる、貴重な機会。日本人会が長年シンガポールの日本人コミュニティを支えてきた歴史を知ることができます。"
+        },
+        {
+          "title": "シンガポールでの過ごし方",
+          "body": "開会式や各種催しが予定されており、家族で楽しめる内容になることが多いです。詳細は日本人会の案内を確認してみてください。"
+        }
+      ]
+    },
     "sg-infra-rts-link": {
       "pages": [
         {
