@@ -200,8 +200,10 @@
       transition: opacity 0.15s, transform 0.1s;
     }
     .store-badge:hover { opacity: 0.85; transform: translateY(-1px); }
-    /* AppleとGoogleのバッジ画像は縦横比が違うため、widthを揃えると高さがズレる。heightを揃えて横並びにする */
+    /* Google Playのバッジ画像は黒いバッジの周囲に透明な余白が入っており、画像の高さ=見た目のバッジの高さではない。
+       Apple純正SVGは余白がほぼ無いため、同じheightだと見た目のバッジがApple側だけ大きく見える。Apple側を少し低くして近づける */
     .store-badge img { display: block; height: 54px; width: auto; }
+    .store-badge--apple img { height: 46px; }
 
     /* ── INTRO(アプリとは) ── */
     .intro {
@@ -617,7 +619,7 @@
         <h1>シンガポールの出来事を、<br><em>日本語で</em>まるごとチェック。</h1>
         <p>おでかけ情報も生活ニュースも毎日更新。<br>為替・天気・カレンダーまで、シンガポール生活に必要な情報をこれ1つに。</p>
         <div class="store-badges">
-          <a href="https://apps.apple.com/sg/app/sg%E5%9C%A8%E4%BD%8Fnavi/id6787159354" class="store-badge">
+          <a href="https://apps.apple.com/sg/app/sg%E5%9C%A8%E4%BD%8Fnavi/id6787159354" class="store-badge store-badge--apple">
             <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="Download on the App Store">
           </a>
           <a href="https://play.google.com/store/apps/details?id=app.dosuru" class="store-badge">
@@ -830,7 +832,7 @@
     <h2>今すぐ始めよう</h2>
     <p>無料でご利用いただけます。</p>
     <div class="store-badges center">
-      <a href="https://apps.apple.com/sg/app/sg%E5%9C%A8%E4%BD%8Fnavi/id6787159354" class="store-badge">
+      <a href="https://apps.apple.com/sg/app/sg%E5%9C%A8%E4%BD%8Fnavi/id6787159354" class="store-badge store-badge--apple">
         <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="Download on the App Store">
       </a>
       <a href="https://play.google.com/store/apps/details?id=app.dosuru" class="store-badge">
