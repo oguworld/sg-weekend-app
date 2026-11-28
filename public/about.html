@@ -201,6 +201,8 @@
     }
     .store-badge:hover { opacity: 0.85; transform: translateY(-1px); }
     .store-badge img { display: block; width: 190px; height: auto; }
+    /* Apple純正SVGバッジは余白の入り方がGoogle Play側と違い、同じwidthだと一回り大きく見えるため少し縮める */
+    .store-badge--apple img { width: 170px; }
 
     /* ── INTRO(アプリとは) ── */
     .intro {
@@ -486,12 +488,6 @@
       position: relative;
       overflow: hidden;
     }
-    .cta-bottom .bg-blob {
-      width: 340px; height: 340px;
-      background: rgba(255,255,255,0.55);
-      top: 50%; left: 50%;
-      transform: translate(-50%, -55%);
-    }
     .cta-bottom-icon {
       position: relative; z-index: 1;
       width: 96px; height: 96px;
@@ -622,7 +618,7 @@
         <h1>シンガポールの出来事を、<br><em>日本語で</em>まるごとチェック。</h1>
         <p>おでかけ情報も生活ニュースも毎日更新。<br>為替・天気・カレンダーまで、シンガポール生活に必要な情報をこれ1つに。</p>
         <div class="store-badges">
-          <a href="https://apps.apple.com/sg/app/sg%E5%9C%A8%E4%BD%8Fnavi/id6787159354" class="store-badge">
+          <a href="https://apps.apple.com/sg/app/sg%E5%9C%A8%E4%BD%8Fnavi/id6787159354" class="store-badge store-badge--apple">
             <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="Download on the App Store">
           </a>
           <a href="https://play.google.com/store/apps/details?id=app.dosuru" class="store-badge">
@@ -831,12 +827,11 @@
   <!-- CTA BOTTOM -->
   <section class="cta-bottom" id="download">
     <div class="section-num">05</div>
-    <div class="bg-blob"></div>
     <img src="/icons/icon-512.png" alt="SG在住Navi" class="cta-bottom-icon">
     <h2>今すぐ始めよう</h2>
     <p>無料でご利用いただけます。</p>
     <div class="store-badges center">
-      <a href="https://apps.apple.com/sg/app/sg%E5%9C%A8%E4%BD%8Fnavi/id6787159354" class="store-badge">
+      <a href="https://apps.apple.com/sg/app/sg%E5%9C%A8%E4%BD%8Fnavi/id6787159354" class="store-badge store-badge--apple">
         <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="Download on the App Store">
       </a>
       <a href="https://play.google.com/store/apps/details?id=app.dosuru" class="store-badge">
