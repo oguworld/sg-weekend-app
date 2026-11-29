@@ -529,7 +529,7 @@
         labelOfficialSite: '公式サイト',
         labelAboutSns: '公式サイト・SNS',
         labelBeanDiary: '☕ Bean Diaryもどうぞ',
-        labelBeanDiarySub: 'コーヒー好きのための記録アプリ(Willoa)',
+        labelBeanDiarySub: 'コーヒー好きのための記録アプリ',
       }
     };
 
