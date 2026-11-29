@@ -405,6 +405,15 @@
         </div>
       </div>
 
+      <div class="settings-item" style="padding:12px 18px;">
+        <span class="settings-item-label" data-i18n="shareSettingsBtn">友達にシェアする</span>
+        <button id="do-share-btn" onclick="if(!_touchCapableDetected) openQrShareSheet()"
+          style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:50px;border:1.5px solid var(--sand-dark);background:var(--warm-white);cursor:pointer;font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:600;color:var(--midnight);transition:all 0.18s;flex-shrink:0;"
+          onmousedown="this.style.opacity=0.7" onmouseup="this.style.opacity=1">
+          <span data-i18n="shareLabel">シェア</span>
+        </button>
+      </div>
+
       <a href="https://coffee.willoa.net/about" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block;">
         <div class="settings-item" style="padding:12px 18px;">
           <div>
@@ -414,15 +423,6 @@
           <span style="font-size:20px;line-height:1;color:var(--light-gray);" aria-hidden="true">›</span>
         </div>
       </a>
-
-      <div class="settings-item" style="padding:12px 18px;">
-        <span class="settings-item-label" data-i18n="shareSettingsBtn">友達にシェアする</span>
-        <button id="do-share-btn" onclick="if(!_touchCapableDetected) openQrShareSheet()"
-          style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:50px;border:1.5px solid var(--sand-dark);background:var(--warm-white);cursor:pointer;font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:600;color:var(--midnight);transition:all 0.18s;flex-shrink:0;"
-          onmousedown="this.style.opacity=0.7" onmouseup="this.style.opacity=1">
-          <span data-i18n="shareLabel">シェア</span>
-        </button>
-      </div>
 
       <div class="settings-item" style="padding:12px 18px;">
         <span class="settings-item-label" data-i18n="labelVersion">バージョン</span>
