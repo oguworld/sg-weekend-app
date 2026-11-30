@@ -462,14 +462,14 @@ async function filterAndSave(items, { eventsPath, cityKey = 'sg' } = {}) {
       endDate = oneMonthLater(f.start_date);
     } else if (validType === 'travel' && !f.end_date) {
       // 行き先紹介ガイド記事など特定の期間を持たない旅行記事は、purgeExpiredData()が
-      // end_date未設定のイベントを無条件削除する仕様のため、長期の仮end_dateを設定する
-      endDate = oneYearLater(f.start_date);
+      // end_date未設定のイベントを無条件削除する仕様のため、仮end_dateを設定する
+      // （掲載期間は1ヶ月。2026-11-30、旅行記事がフィードに長く残りすぎるためユーザー要望で1年→1ヶ月に短縮）
+      endDate = oneMonthLater(f.start_date);
       isFallbackTravelEndDate = true;
     } else {
       endDate = f.end_date;
     }
-    // 仮end_date（1年後）はカード表示用の「期間」としては意味を持たない（年をまたぐため
-    // formatPeriod()が月日だけを出すと「9/2〜9/1」のように逆転して見える）ので空にする
+    // 仮end_dateはカード表示用の「期間」としては意味を持たない（実際の終了日ではない）ので空にする
     const period  = validType === 'opening' ? formatOpenDate(f.start_date)
                    : isFallbackTravelEndDate ? ''
                    : formatPeriod(f.start_date, endDate);
@@ -580,16 +580,6 @@ function oneMonthLater(dateStr) {
   const d = dateStr ? new Date(dateStr) : new Date();
   const year = d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear();
   const month = (d.getMonth() + 1) % 12;
-  const day = Math.min(d.getDate(), new Date(year, month + 1, 0).getDate());
-  return new Date(year, month, day).toISOString().slice(0, 10);
-}
-
-// travelタイプの行き先紹介ガイド記事（期限の記載がない）に、purgeExpiredData()の
-// 「end_date未設定のイベントを無条件削除する」仕様に馴染ませるための長期の仮end_dateを設定する
-function oneYearLater(dateStr) {
-  const d = dateStr ? new Date(dateStr) : new Date();
-  const year = d.getFullYear() + 1;
-  const month = d.getMonth();
   const day = Math.min(d.getDate(), new Date(year, month + 1, 0).getDate());
   return new Date(year, month, day).toISOString().slice(0, 10);
 }
