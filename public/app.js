@@ -1365,11 +1365,12 @@
 
     // 要約の「最初の句点(。)まで」をプレビューとして返す(区切りのいい文の途中で切らないため)。
     // 句点が見つからない、または句点が末尾(=1文しかない)の場合は全文をそのまま返す(その場合は
-    // 呼び出し側でpreview.length===summary.lengthとなりトグル自体を出さない)
+    // 呼び出し側でpreview.length===summary.lengthとなりトグル自体を出さない)。
+    // 省略がある場合は句点(。)の代わりに「…」を付け、続きがあることを視覚的に示す
     function _lifeInfoSummaryPreview(summary) {
       const idx = summary.indexOf('。');
       if (idx === -1 || idx === summary.length - 1) return summary;
-      return summary.slice(0, idx + 1);
+      return summary.slice(0, idx) + '…';
     }
 
     function _lifeInfoCardHtml(item) {
