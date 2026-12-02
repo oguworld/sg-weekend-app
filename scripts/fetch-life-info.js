@@ -563,6 +563,13 @@ async function filterAndSaveLifeInfo(items, { lifeInfoPath, cityKey, dryRun }) {
       console.log(`    ⚠️ 要約が空のため除外: ${original.title || '(無題)'}`);
       continue;
     }
+    // title_jaが空の場合、英語原題に無言でフォールバックすると英語タイトルの記事が紛れ込むため、
+    // summary_jaと同様にenrich失敗として除外する(2026-12-02、Straits Times記事で実際に発生)。
+    if (!enrich.title_ja || !enrich.title_ja.trim()) {
+      enrichFailedCount++;
+      console.log(`    ⚠️ 日本語タイトルが空のため除外: ${original.title || '(無題)'}`);
+      continue;
+    }
     const id = `li_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
     const pub = original.pubDate ? new Date(original.pubDate) : new Date();
@@ -571,7 +578,7 @@ async function filterAndSaveLifeInfo(items, { lifeInfoPath, cityKey, dryRun }) {
     const item = {
       id,
       category:   f.category,
-      title:      enrich.title_ja || original.title || '',
+      title:      enrich.title_ja,
       summary:    enrich.summary_ja || '',
       source:     original.source || '',
       sourceUrl:  original.link || '',
