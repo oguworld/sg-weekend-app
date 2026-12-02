@@ -25,7 +25,7 @@ ios-app/ (Capacitor + Fastlane) / android-app/ (Capacitor、VPS上でCLIビル�
 
 ## アプリ構成
 ボトムナビ4タブ(アイコン+`data-i18n`ラベル): **くらし**(`#screen-news`)/**おでかけ**(`#screen-home`)/**カレンダー**(`#screen-calendar`)/**設定**(`#screen-settings`)。
-- くらし: 日本人向けニュースのキュレーション。カテゴリ=新着/SG政府/交通/医療・健康/天候・災害/コミュニティ/教育・子育て。最上部に指標ウィジェット(為替・PM2.5・2時間予報)
+- くらし: 日本人向けニュースのキュレーション。カテゴリ=新着/SG政府/交通/医療・健康/天候・災害/コミュニティ/教育・子育て/ブログ。最上部に指標ウィジェット(為替・PM2.5・2時間予報)
 - おでかけ: イベントキュレーション。カテゴリ=新着/限定イベント/展示・公演/グルメ・フェア/プロモ・お得/新規オープン/旅行。最上部に指標ウィジェット(気温・UV指数・デング熱)
 - 設定: ダークモード・**アプリ通知**(プッシュ)・サポート・情報(チュートリアル、公式サイト・SNS、About Willoa、シェア、バージョン)・フィードバック
 - ピン留め: くらし/おでかけのみに出るクリップ型FAB(`#fab-pin`)のボトムシート。0件の時はFAB非表示
@@ -133,7 +133,8 @@ ios-app/ (Capacitor + Fastlane) / android-app/ (Capacitor、VPS上でCLIビル�
 
 ## イベント取り込み・くらし情報
 - イベント: `fetch-events.js`(ハイウォーターマーク方式`data/source-fetch-state.json`)→`filter-events.js`(Haikuで採否・`scoreThreshold=6`、採用分はSonnetで日本語記事生成)→重複削除(タイトル類似度75%)。`data/sources.json`の`status`は`active`/`paused`/`rejected`のみが取得可否を決める。不良ソースは`analyze-sources.js`が`rejected`にする(新規ソースは手動で追加)
-- くらし: `fetch-life-info.js`がRSSを取得(ソースはスクリプト内`CITY_CONFIG.sg.feeds`。KAMO(`kamobs.com/feed`)は他国の記事が混ざるため`titleIncludes:'【シンガポール'`で絞り、説明文が短いため`useFullContent:true`で本文の先頭350字を要約の材料にする。Haikuで関連性判定+カテゴリ、Sonnetで150〜180字の日本語要約(実際は約125字。指示の文字数を変えるとKAMO以外のソースも全部変わるので注意)、`data/sg/life-info.json`、リテンション7日)。カテゴリ6種(admin/weather/transport/community/health/education)。新着は`fetched_at`降順。Expat LivingはWAFで403(正常にスキップ)。**くらし側には採用ゼロの自動検知が無い**ので手動で見る。おでかけとの重複排除は無い
+- くらし: `fetch-life-info.js`がRSSを取得(ソースはスクリプト内`CITY_CONFIG.sg.feeds`。KAMO(`kamobs.com/feed`)は他国の記事が混ざるため`titleIncludes:'【シンガポール'`で絞り、説明文が短いため`useFullContent:true`で本文の先頭350字を要約の材料にする。Haikuで関連性判定+カテゴリ、Sonnetで150〜180字の日本語要約(実際は約125字。指示の文字数を変えるとKAMO以外のソースも全部変わるので注意)、`data/sg/life-info.json`、リテンション7日)。カテゴリ7種(admin/weather/transport/community/health/education/blog)。新着は`fetched_at`降順。Expat LivingはWAFで403(正常にスキップ)。**くらし側には採用ゼロの自動検知が無い**ので手動で見る。おでかけとの重複排除は無い
+- **blogカテゴリ(設計書264、2026-12)**: COCOA'S BLOG(`kokoasan.com/rss`、SG在住日本人の個人ブログ、Hatenaブログ)専用。ソース起点のハイブリッド方式(Haikuには既存6カテゴリでの採否判定のみ委ね、`source==='COCOA'`の採用記事は`fetch-life-info.js`内`applySourceCategoryOverride()`で`blog`に無条件上書き。Haiku側の指示文自体は変更不要)。Hatenaブログは`<description>`に目次(`<ul class="table-of-contents">`)と埋め込みブログカード(`<iframe class="embed-card">`+`<cite class="hatena-citation">`)のノイズが混入するため、`stripBlogNoise:true`+`stripBlogNoiseHtml()`で除去してから350字に切り詰める(`useFullContent:true`と併用)。リテンション・要約トーンは既存カテゴリと共通(カテゴリ別分岐は作っていない)
 - **ユーザー向けプッシュ**: イベント側は停止。くらし側(7:00 SGT)が`POST /api/notify-events-updated`を呼び、**その日がカレンダーの`holiday-sg`/`festival`(`confirmed`≠false)の開始日の時だけ**「今日は〇〇です」を送る(該当しない日は送らない)。**緊急停止**: `touch data/push-paused`(再開は`rm`、再起動不要)
 - 開発者向けLINE通知(`notify-fetch-summary.js`)は`broadcast`、承認依頼等は管理者宛`push`のまま
 - イベントカードは`_cardElCache`によるDOM差分更新(iframeの再読込防止)。`grid.innerHTML`の一括再代入を別分岐に残さない。`renderEventCards()`ではキャッシュヒット時も`.like-btn`を最新値に同期する
@@ -144,6 +145,16 @@ ios-app/ (Capacitor + Fastlane) / android-app/ (Capacitor、VPS上でCLIビル�
 
 ## 紹介LP(`public/about.html`、`about.dosuru.app`)
 App Store: `https://apps.apple.com/sg/app/sg%E5%9C%A8%E4%BD%8Fnavi/id6787159354`、Google Play: `https://play.google.com/store/apps/details?id=app.dosuru`。Express route `GET /about`と、Hostが`about.dosuru.app`の`GET /`。`privacy.html`/`contact.html`は`css/about-shared.css`を共有(柳グリーン配色)。構成は、くらし/おでかけ/カレンダー/旅行シーズン情報の4つの`.feature-block`(サブ機能は横スクロールの`.sub-feature-row`)。画像は`public/screenshots/`。**レイアウト微調整(角丸・余白・クロップ)は過去に非常に多くの反復があったので、触る時はブラウザの実機で確認しながら調整**。プライバシーポリシーは`https://willoa.net/privacy-policy`(日英。ソースは`~/willoa-site/src/app/privacy-policy/`、SGBusNaviとの共通ページ。変更後は`npm run build && pm2 restart willoa --update-env`)を使用。**収集する情報や外部サービスを変えたら、このページのSG在住Naviの節も同時に更新する**(2026-11-05に現行機能へ更新済み)
+
+**PC向けリデザイン(2026-11-28)**: `coffee.willoa.net/about`(Bean Diary、`~/mamelog/public/about.html`。dotD社サイトを踏襲した左寄せ大見出し+フラットな区切りリストのデザイン)を参考に、PCで見たときに「モバイルデザインをそのまま拡大しただけ」に見えていた問題を改修。配色(柳グリーン)・フォント(Noto Sans JP)・ブロブ(organic-shape)画像マスクなどSG在住Navi自体の見た目・コンテンツ・スクリーンショットは変更せず、構造のみBean Diaryから踏襲:
+- ナビに`CONCEPT`/`FEATURES`のアンカーリンクを追加(`.nav-links`、768px未満では非表示)
+- ヒーロー見出しを`clamp(32px, 6vw, 66px)`に拡大(旧: 50px止まり)
+- `min-width:760px`で`.section-label`/`.section-title`・`.concept`/`.sources`/`.audience`を中央寄せ→左寄せに変更(本文`<p>`は元々左寄せだったので変更不要)
+- `.audience-list`をbox-shadowカードからBean Diary風のフラット罫線区切り(`border-top`)に変更
+- 4つの`.feature-block`それぞれに`.feature-grid`(`.feature-text` + `.feature-visual`)のラッパーを追加し、`min-width:960px`でテキスト列と画像列の横並び2カラムに(`nth-of-type(even)`で`flex-direction: row-reverse`にして左右交互配置)。960px未満は従来どおり縦積み
+- フッターをプレーンな1行リンクから、Bean Diary譲りの濃色(`--midnight`)クロージングCTA(大見出し+リンク一覧+コピーライト)に変更
+
+検証は`~/willoa-mockups`のPlaywright headless Chromium(`libs/extracted`に展開済みの共有ライブラリ、`LD_LIBRARY_PATH`指定が必要)でモバイル(390px)・タブレット(820px)・PC(1440px)の3幅をスクリーンショットして確認。静的ファイルなので編集は`pm2 restart`不要、保存した瞬間から本番(`dosuru.app/about`)に反映される。
 
 ## ダークモード
 `localStorage`の`sg_theme`(`auto`/`light`/`dark`、既定`light`)。`getTheme()`/`applyTheme()`/`cycleTheme()`/`updateThemeUI()`。`<head>`内スクリプトが初期のちらつきを防ぐ。配色は柳グリーン基調。ボトムナビアイコンはSVG+`currentColor`で自動追従。

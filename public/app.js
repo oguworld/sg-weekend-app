@@ -423,6 +423,7 @@
         newsCatEducation: '教育・子育て',
         newsCatWeather: '天候・災害',
         newsCatCommunity: 'コミュニティ',
+        newsCatBlog: 'ブログ',
         newsEmptyDesc: '現在表示できる情報がありません。<br>また後で確認してください。',
         lifeInfoPreviewTitle: '📰 シンガポールくらし情報',
         lifeInfoPreviewMoreLink: 'もっと見る ›',
@@ -1280,6 +1281,7 @@
       education: 'newsCatEducation',
       weather:   'newsCatWeather',
       community: 'newsCatCommunity',
+      blog:      'newsCatBlog',
     };
 
     // カテゴリごとのタグ配色（アプリ既存のカラーパレット内の色を流用、見た目のトーンを崩さない範囲で区別）
@@ -1290,6 +1292,7 @@
       education: { bg: 'var(--sand)',                  color: 'var(--caramel)' },
       weather:   { bg: 'var(--sky-pale)',              color: 'var(--sky)' },
       community: { bg: 'var(--terracotta-pale)',       color: 'var(--terracotta)' },
+      blog:      { bg: 'var(--plum-pale)',             color: 'var(--plum)' },
     };
     function _lifeInfoCategoryTagStyle(category) {
       const c = LIFE_INFO_CATEGORY_COLORS[category] || LIFE_INFO_CATEGORY_COLORS.education;
@@ -1447,7 +1450,7 @@
         : [...LIFE_INFO_DATA];
       if (_newsFilterNew) filtered = filtered.filter(_isLifeInfoItemNew);
       // 1次キー: 取り込み時間（新しい順）、2次キー: カテゴリー順（#news-filter-rowの並びと一致させる）
-      const NEWS_CATEGORY_ORDER = { admin: 0, transport: 1, health: 2, weather: 3, community: 4, education: 5 };
+      const NEWS_CATEGORY_ORDER = { admin: 0, transport: 1, health: 2, weather: 3, community: 4, education: 5, blog: 6 };
       filtered.sort((a, b) => {
         const fa = new Date(a.fetched_at || 0).getTime();
         const fb = new Date(b.fetched_at || 0).getTime();
