@@ -470,6 +470,23 @@
     }
     /* 設計書265(改): くらしカードの要約は最初の句点までをプレビュー表示し、「続きを読む」トグルで
        全文に差し替える（JS側でtextContentを直接書き換えるため行クランプは不要。おでかけ側のカードには使わない） */
+    /* くらしカードの「元記事を見る」は、いいね・ピン留めと隣接して誤タップしやすかったため、
+       カード最下部に罫線で区切った帯ボタンとして独立させる（パターンB採用、おでかけ側のカードには使わない）。
+       .spot-card側のpadding(14px)・border-radius(var(--radius-card))・overflow:hiddenを前提に、
+       左右下のネガティブマージンでカード端まで広げる（.ending-soon-bannerと同じ手法） */
+    .life-info-article-band {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-top: 1px solid var(--sand);
+      margin: 0 -14px -14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--caramel);
+      text-decoration: none;
+    }
     .life-info-summary-toggle {
       display: block;
       text-align: right;
