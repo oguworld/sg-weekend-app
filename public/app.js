@@ -1498,6 +1498,20 @@
       list.innerHTML = filtered.map(_lifeInfoCardHtml).join('');
     }
 
+    // ボトムナビでくらしタブを開くたびに「続きを読む」展開状態をリセットする。renderNewsList()は
+    // 同一条件での再描画をスキップする最適化(「ちかっ」フラッシュ対策)があるためDOMが残り続け、
+    // 展開したまま他タブへ行って戻ると開いたままになってしまう。そのため描画スキップとは独立に
+    // 既存DOMのクラス・テキストだけを畳んで戻す
+    function _collapseAllNewsSummaries() {
+      document.querySelectorAll('#news-list .spot-card.expanded').forEach(card => {
+        card.classList.remove('expanded');
+        const body = card.querySelector('.life-info-summary');
+        if (body && body.dataset.preview != null) body.textContent = body.dataset.preview;
+        const toggle = card.querySelector('.life-info-summary-toggle');
+        if (toggle) toggle.textContent = t('newsSummaryExpand');
+      });
+    }
+
     async function loadLifeInfoNewsScreen() {
       const list = document.getElementById('news-list');
       if (list) list.innerHTML = `<div style="text-align:center;padding:40px 20px;color:var(--warm-gray);">
@@ -3425,6 +3439,9 @@
           // （毎回ローディング表示が挟まると「更新が走っている」ように見えるため）
           if (_newsDataLoaded) renderNewsList();
           else loadLifeInfoNewsScreen();
+          // renderNewsList()は同一条件なら再描画をスキップするため、タブを開くたびに
+          // 「続きを読む」の展開状態を別途リセットする（ユーザー要望: タブを開いたら必ず閉じた状態にしたい）
+          _collapseAllNewsSummaries();
           setTimeout(() => _debugLogScreenMetrics('news'), 300);
         }
         if (screen === 'calendar') {
