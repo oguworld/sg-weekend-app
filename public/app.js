@@ -1351,8 +1351,11 @@
     // 全文に展開するトグルの開閉を切り替える。CSSの-webkit-line-clampは行の高さだけで機械的に切るため
     // 文の途中で切れてしまう(ユーザー指摘: 「2行じゃなくて区切りのいいところまでにできない？」)。
     // 要約本体(.life-info-summary)のdata-preview/data-fullを読み、textContentを直接差し替える方式にした。
-    function toggleNewsSummary(btnEl) {
-      const card = btnEl.closest('.spot-card');
+    // elは「続きを読む」リンク自身、または要約本文(.life-info-summary)のどちらからでも呼べる
+    // （要約の文字をタップしても展開できるようにするため）。表示更新はelがどちらでも同じなので
+    // カード内を都度querySelectorし直す
+    function toggleNewsSummary(el) {
+      const card = el.closest('.spot-card');
       if (!card) return;
       const body = card.querySelector('.life-info-summary');
       if (!body) return;
@@ -1360,7 +1363,8 @@
       if (body.dataset.full != null) {
         body.textContent = expanded ? body.dataset.full : body.dataset.preview;
       }
-      btnEl.textContent = expanded ? t('newsSummaryCollapse') : t('newsSummaryExpand');
+      const toggleLink = card.querySelector('.life-info-summary-toggle');
+      if (toggleLink) toggleLink.textContent = expanded ? t('newsSummaryCollapse') : t('newsSummaryExpand');
     }
 
     // 要約の「最初の句点(。)まで」をプレビューとして返す(区切りのいい文の途中で切らないため)。
@@ -1391,7 +1395,7 @@
           <span>${dateStr}</span>
         </div>
         <div style="font-size:16px;font-weight:700;color:var(--midnight);margin-bottom:8px;line-height:1.35;">${title}</div>
-        <div class="life-info-summary" data-preview="${escapeHtml(preview)}" data-full="${escapeHtml(summary)}" style="font-size:15px;color:var(--warm-gray);line-height:1.65;margin-bottom:6px;white-space:pre-line;">${escapeHtml(preview)}</div>
+        <div class="life-info-summary" data-preview="${escapeHtml(preview)}" data-full="${escapeHtml(summary)}" style="font-size:15px;color:var(--warm-gray);line-height:1.65;margin-bottom:6px;white-space:pre-line;${showToggle ? 'cursor:pointer;' : ''}" ${showToggle ? `onclick="toggleNewsSummary(this)"` : ''}>${escapeHtml(preview)}</div>
         ${showToggle ? `<span class="life-info-summary-toggle" onclick="toggleNewsSummary(this)">${t('newsSummaryExpand')}</span>` : ''}
         <div class="card-action-band">
           ${_likeButtonHtml('news', item.id)}
