@@ -1347,35 +1347,23 @@
       return _isLifeInfoItemNew(item) ? `<div class="card-new-ribbon card-new-ribbon--today">New</div>` : '';
     }
 
-    // 設計書265(改): 要約を行数ではなく「最初の句点(。)まで」で切って見せ、「続きを読む」テキストリンクで
-    // 全文に展開するトグルの開閉を切り替える。CSSの-webkit-line-clampは行の高さだけで機械的に切るため
-    // 文の途中で切れてしまう(ユーザー指摘: 「2行じゃなくて区切りのいいところまでにできない？」)。
-    // 要約本体(.life-info-summary)のdata-preview/data-fullを読み、textContentを直接差し替える方式にした。
+    // 設計書265(再改訂、2026-12-03): 文の区切り基準の可変長プレビューは、記事ごとにカードの高さが
+    // バラバラになってしまった。結局ユーザーが見るのはタイトルで要約は補助的な情報、という判断から、
+    // 一律3行クランプ(CSSの-webkit-line-clamp、見た目の整列・高さ優先)に戻した。文の途中で切れる
+    // ことはあるが、省略記号「…」はCSSが自動で付与する(テキスト自体の加工は不要)。
     // elは「続きを読む」リンク自身、または要約本文(.life-info-summary)のどちらからでも呼べる
-    // （要約の文字をタップしても展開できるようにするため）。表示更新はelがどちらでも同じなので
-    // カード内を都度querySelectorし直す
+    // （要約の文字をタップしても展開できるようにするため）
     function toggleNewsSummary(el) {
       const card = el.closest('.spot-card');
       if (!card) return;
-      const body = card.querySelector('.life-info-summary');
-      if (!body) return;
       const expanded = card.classList.toggle('expanded');
-      if (body.dataset.full != null) {
-        body.textContent = expanded ? body.dataset.full : body.dataset.preview;
-      }
       const toggleLink = card.querySelector('.life-info-summary-toggle');
       if (toggleLink) toggleLink.textContent = expanded ? t('newsSummaryCollapse') : t('newsSummaryExpand');
     }
 
-    // 要約の「最初の句点(。)まで」をプレビューとして返す(区切りのいい文の途中で切らないため)。
-    // 句点が見つからない、または句点が末尾(=1文しかない)の場合は全文をそのまま返す(その場合は
-    // 呼び出し側でpreview.length===summary.lengthとなりトグル自体を出さない)。
-    // 省略がある場合は句点(。)の代わりに「…」を付け、続きがあることを視覚的に示す
-    function _lifeInfoSummaryPreview(summary) {
-      const idx = summary.indexOf('。');
-      if (idx === -1 || idx === summary.length - 1) return summary;
-      return summary.slice(0, idx) + '…';
-    }
+    // 3行で収まる見込みが高い短文では「続きを読む」リンク自体を出さない簡易判定
+    // (カード本文幅での目安、1行あたり約29字×3行≒87字)
+    const NEWS_SUMMARY_EXPAND_THRESHOLD = 90;
 
     function _lifeInfoCardHtml(item) {
       const title = item.title || '';
@@ -1385,8 +1373,7 @@
       const catLabel = catKey ? t(catKey) : '';
       const url = (item.sourceUrl || '').replace(/'/g, '&#39;');
       const newRibbon = _lifeInfoNewRibbonHtml(item);
-      const preview = _lifeInfoSummaryPreview(summary);
-      const showToggle = preview.length < summary.length;
+      const showToggle = summary.length >= NEWS_SUMMARY_EXPAND_THRESHOLD;
       return `<div class="spot-card" style="padding:14px;">
         ${newRibbon}
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;color:var(--warm-gray);">
@@ -1395,7 +1382,7 @@
           <span>${dateStr}</span>
         </div>
         <div style="font-size:16px;font-weight:700;color:var(--midnight);margin-bottom:8px;line-height:1.35;">${title}</div>
-        <div class="life-info-summary" data-preview="${escapeHtml(preview)}" data-full="${escapeHtml(summary)}" style="font-size:15px;color:var(--warm-gray);line-height:1.65;margin-bottom:6px;white-space:pre-line;${showToggle ? 'cursor:pointer;' : ''}" ${showToggle ? `onclick="toggleNewsSummary(this)"` : ''}>${escapeHtml(preview)}</div>
+        <div class="life-info-summary"${showToggle ? ' style="cursor:pointer;" onclick="toggleNewsSummary(this)"' : ''}>${escapeHtml(summary)}</div>
         ${showToggle ? `<span class="life-info-summary-toggle" onclick="toggleNewsSummary(this)">${t('newsSummaryExpand')}</span>` : ''}
         <div class="card-action-band">
           ${_likeButtonHtml('news', item.id)}
@@ -1509,8 +1496,6 @@
     function _collapseAllNewsSummaries() {
       document.querySelectorAll('#news-list .spot-card.expanded').forEach(card => {
         card.classList.remove('expanded');
-        const body = card.querySelector('.life-info-summary');
-        if (body && body.dataset.preview != null) body.textContent = body.dataset.preview;
         const toggle = card.querySelector('.life-info-summary-toggle');
         if (toggle) toggle.textContent = t('newsSummaryExpand');
       });

@@ -461,8 +461,22 @@
     .card-hero {
       border-radius: var(--radius-card) var(--radius-card) 0 0;
     }
-    /* 設計書265(改): くらしカードの要約は最初の句点までをプレビュー表示し、「続きを読む」トグルで
-       全文に差し替える（JS側でtextContentを直接書き換えるため行クランプは不要。おでかけ側のカードには使わない） */
+    /* 設計書265(再改訂、2026-12-03): くらしカードの要約は一律3行クランプ+「続きを読む」トグル
+       （おでかけ側のカードには使わない。タイトルが主役・要約は補助情報という判断で高さの整列を優先した） */
+    .life-info-summary {
+      font-size: 15px;
+      color: var(--warm-gray);
+      line-height: 1.65;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .spot-card.expanded .life-info-summary {
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
     /* いいね・ピン留め・元記事を見るの行は、本文エリアとの境目をはっきりさせるため、罫線で区切った
        カード最下部の帯に横並び右寄せで配置する（くらし・おでかけ両方のカードで使用）。
        .spot-card/.card-body側のpadding(14px)・border-radius(var(--radius-card))・overflow:hiddenを
