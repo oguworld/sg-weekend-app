@@ -361,6 +361,8 @@
         pinnedBtn: '外す ✓',
         shareBtn: '📤 共有する',
         articleLink: '元記事を見る',
+        newsSummaryExpand: '続きを読む ▾',
+        newsSummaryCollapse: '閉じる ▴',
         tipsLabel: '🎒 ひとことメモ',
         hintLabel: '💡 ヒント',
         tabWeekendBadge: '今週',
@@ -423,7 +425,6 @@
         newsCatEducation: '教育・子育て',
         newsCatWeather: '天候・災害',
         newsCatCommunity: 'コミュニティ',
-        newsCatBlog: 'ブログ',
         newsEmptyDesc: '現在表示できる情報がありません。<br>また後で確認してください。',
         lifeInfoPreviewTitle: '📰 シンガポールくらし情報',
         lifeInfoPreviewMoreLink: 'もっと見る ›',
@@ -1281,7 +1282,6 @@
       education: 'newsCatEducation',
       weather:   'newsCatWeather',
       community: 'newsCatCommunity',
-      blog:      'newsCatBlog',
     };
 
     // カテゴリごとのタグ配色（アプリ既存のカラーパレット内の色を流用、見た目のトーンを崩さない範囲で区別）
@@ -1292,7 +1292,6 @@
       education: { bg: 'var(--sand)',                  color: 'var(--caramel)' },
       weather:   { bg: 'var(--sky-pale)',              color: 'var(--sky)' },
       community: { bg: 'var(--terracotta-pale)',       color: 'var(--terracotta)' },
-      blog:      { bg: 'var(--plum-pale)',             color: 'var(--plum)' },
     };
     function _lifeInfoCategoryTagStyle(category) {
       const c = LIFE_INFO_CATEGORY_COLORS[category] || LIFE_INFO_CATEGORY_COLORS.education;
@@ -1348,6 +1347,19 @@
       return _isLifeInfoItemNew(item) ? `<div class="card-new-ribbon card-new-ribbon--today">New</div>` : '';
     }
 
+    // 設計書265: 要約2行クランプ+「続きを読む」テキストリンクで展開するトグルの開閉を切り替える。
+    // btnEl（タップされた<span>）から親カード(.spot-card)を辿ってclassList.toggle('expanded')する
+    // （CLAUDE.mdのオーバーレイ開閉規約と同じclassList.toggle方式）。リンク文言も開閉状態に合わせて差し替える。
+    function toggleNewsSummary(btnEl) {
+      const card = btnEl.closest('.spot-card');
+      if (!card) return;
+      const expanded = card.classList.toggle('expanded');
+      btnEl.textContent = expanded ? t('newsSummaryCollapse') : t('newsSummaryExpand');
+    }
+
+    // 要約が2行で収まる見込みが高い短文では「続きを読む」リンク自体を出さない簡易判定（目安: 60字未満）
+    const NEWS_SUMMARY_EXPAND_THRESHOLD = 60;
+
     function _lifeInfoCardHtml(item) {
       const title = item.title || '';
       const summary = item.summary || '';
@@ -1356,6 +1368,7 @@
       const catLabel = catKey ? t(catKey) : '';
       const url = (item.sourceUrl || '').replace(/'/g, '&#39;');
       const newRibbon = _lifeInfoNewRibbonHtml(item);
+      const showToggle = summary.length >= NEWS_SUMMARY_EXPAND_THRESHOLD;
       return `<div class="spot-card" style="padding:14px;">
         ${newRibbon}
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;color:var(--warm-gray);">
@@ -1363,8 +1376,9 @@
           <span>${item.source || ''}</span>
           <span>${dateStr}</span>
         </div>
-        <div style="font-size:16px;font-weight:700;color:var(--midnight);margin-bottom:10px;line-height:1.35;">${title}</div>
-        <div style="font-size:15px;color:var(--warm-gray);line-height:1.65;margin-bottom:10px;">${summary}</div>
+        <div style="font-size:16px;font-weight:700;color:var(--midnight);margin-bottom:8px;line-height:1.35;">${title}</div>
+        <div class="life-info-summary" style="font-size:15px;color:var(--warm-gray);line-height:1.65;margin-bottom:6px;">${summary}</div>
+        ${showToggle ? `<span class="life-info-summary-toggle" onclick="toggleNewsSummary(this)">${t('newsSummaryExpand')}</span>` : ''}
         <div class="card-sub-row">
           ${_likeButtonHtml('news', item.id)}
           <span class="card-detail-link card-pin-link${getNewsPins()[item.id] ? ' pinned' : ''}" style="cursor:pointer;" onclick="toggleNewsPinById('${item.id}')">📌 ${getNewsPins()[item.id] ? t('pinnedBtn') : t('pinBtn')}</span>
@@ -1450,7 +1464,7 @@
         : [...LIFE_INFO_DATA];
       if (_newsFilterNew) filtered = filtered.filter(_isLifeInfoItemNew);
       // 1次キー: 取り込み時間（新しい順）、2次キー: カテゴリー順（#news-filter-rowの並びと一致させる）
-      const NEWS_CATEGORY_ORDER = { admin: 0, transport: 1, health: 2, weather: 3, community: 4, education: 5, blog: 6 };
+      const NEWS_CATEGORY_ORDER = { admin: 0, transport: 1, health: 2, weather: 3, community: 4, education: 5 };
       filtered.sort((a, b) => {
         const fa = new Date(a.fetched_at || 0).getTime();
         const fb = new Date(b.fetched_at || 0).getTime();

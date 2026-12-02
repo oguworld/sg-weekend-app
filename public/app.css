@@ -468,6 +468,26 @@
       gap: 16px;
       margin-bottom: 4px;
     }
+    /* 設計書265: くらしカードの要約2行クランプ+「続きを読む」トグル（おでかけ側のカードには使わない） */
+    .life-info-summary {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .spot-card.expanded .life-info-summary {
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+    .life-info-summary-toggle {
+      display: block;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--caramel);
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
     .tips-box--collapsible { margin-top: 4px; }
 
     .card-detail-link {

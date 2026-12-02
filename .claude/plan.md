@@ -23949,3 +23949,43 @@ CSSセレクタは、`.feature-block:nth-of-type(1) .sub-feature-card img`/`.fea
 3. **要約のトーン**: `enrichBatch()`の既存指示文(報道記事向け)をそのまま使い、まず試行する。ブログ専用の指示分岐は初回実装では作らない。
 
 これにより設計書264は確定。orchestrator(builder→checker→closer)による実装に進んでよい。
+
+### 取消(2026-12-02)
+
+設計書264は実装・COCOA単独での運用確認を経て、ソース2件(食いしん坊OL Lily・KAKOの子育て日記)の追加まで進んだが、ユーザーが**ブログ機能全体を削除する**方針に転換した(「やっぱりブログの取り込みは消して」「ブログ機能全体を削除」を選択)。理由の深掘りはしていないが、明示的に全体削除が指示されたため、設計書264に基づく実装(新カテゴリ`blog`・COCOA/Lily/KAKOの3ソース・関連UI)はすべて取り消す。既存の設計書本文・経緯は記録として残し、削除・上書きはしない。
+
+**取消対象**(orchestratorで実施):
+- `scripts/fetch-life-info.js`: `CITY_CONFIG.sg.feeds`からCOCOA/Lily/KAKOの3エントリを削除、`CATEGORIES`から`'blog'`を削除、`BLOG_SOURCE_NAMES`・`applySourceCategoryOverride()`・`stripBlogNoiseHtml()`を削除(いずれもblog専用で他に使われていない)
+- `server.js`: `VALID_CATEGORIES`から`'blog'`を削除
+- `public/index.html`: 「ブログ」フィルターチップを削除
+- `public/app.js`: `STRINGS.ja.newsCatBlog`・`LIFE_INFO_CATEGORY_LABEL_KEYS.blog`・`LIFE_INFO_CATEGORY_COLORS.blog`・`NEWS_CATEGORY_ORDER`内の`blog`を削除
+- `data/sg/life-info.json`(gitignore対象): `category==='blog'`の既存アイテムを削除(即座にアプリから消えるようにする)
+- `CLAUDE.md`: 設計書264・ブログ関連追記を削除し、カテゴリ一覧を元の6種に戻す
+- キャッシュバスティング(`app.js`/`app.css`を変えるため`index.html`の`?v=`・`sw.js`の`CACHE_NAME`)
+
+---
+
+## 設計書265(2026-12-02): くらし(ニュース)カードの要約表示をパターンA(続きを読むトグル)に変更
+
+### 背景
+ユーザーから「くらしのニュース画面が今のカード形式だと見づらくなってきた」との声があり、要約を短く見せてタップで展開する案を複数モック(`public/mock-news-cards.html`、4パターンA〜D、実際にタップ開閉できる状態で提示)で比較した。ユーザーは**パターンA(テキストリンク「続きを読む」)**を選択。おでかけ側のカード(`_lifeInfoCardHtml`とは別の仕組み)は変更対象外。
+
+### 変更内容
+対象は`public/app.js`の`_lifeInfoCardHtml()`(くらし画面の記事カード)のみ。`mock-news-cards.html`の`.patA`パターンをそのまま本実装に反映する:
+- 要約(`.summary`相当)をデフォルトで2行クランプ(`-webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;`)
+- 要約の下(現状の`.card-sub-row`=いいね/ピン留め/元記事リンクの行より上)に、右寄せの小さいテキストリンク「続きを読む ▾」(`font-size:13px; font-weight:700; color:var(--caramel); cursor:pointer;`)を追加
+- タップで該当カードの要約のクランプを解除(`-webkit-line-clamp:unset; overflow:visible;`)、リンク文言を「閉じる ▴」に切替(再タップで元に戻る)
+- 開閉状態はカードのDOM要素に`classList.toggle('expanded')`で保持(CLAUDE.mdのオーバーレイ開閉規約と同じ`classList.toggle`方式)。`_cardElCache`によるDOM差分更新(既存のイベントカードと同じ仕組みがくらし側にもあれば、再描画時に開閉状態が巻き戻らないか確認すること)
+- 2行で収まる短い要約の場合は「続きを読む」リンク自体を表示しない(クランプしても元々2行に収まるなら展開しても見た目が変わらないため、無駄なリンクを出さない。行数の実測が難しい場合は、要約の文字数が一定以下(目安: 60字未満)ならリンクを非表示にする簡易判定でもよい)
+- 新着プレビューカード(`_lifeInfoPreviewCardHtml()`、ホーム画面の横スクロールプレビュー)は対象外(そもそも要約を含まない軽量カードのため無関係)
+
+### 受け入れ基準
+- 長い要約を持つくらしカードで「続きを読む」タップ→全文表示→「閉じる」タップ→2行に戻ることを実機/ブラウザで確認
+- 短い要約(2行に収まる)のカードでは「続きを読む」リンクが出ないこと
+- おでかけ画面のカード(イベント)の見た目・挙動に変更がないこと
+- カテゴリタグ・いいね・ピン留め・元記事リンクの既存機能に影響がないこと
+- キャッシュバスティング(`app.js`/`app.css`変更分)実施済みであること
+
+### スコープ外
+- パターンB/C/Dは不採用、実装しない(`public/mock-news-cards.html`は実装確定後に削除してよい)
+- おでかけ側のカードデザイン変更
