@@ -1391,7 +1391,7 @@
           <span>${dateStr}</span>
         </div>
         <div style="font-size:16px;font-weight:700;color:var(--midnight);margin-bottom:8px;line-height:1.35;">${title}</div>
-        <div class="life-info-summary" data-preview="${escapeHtml(preview)}" data-full="${escapeHtml(summary)}" style="font-size:15px;color:var(--warm-gray);line-height:1.65;margin-bottom:6px;">${escapeHtml(preview)}</div>
+        <div class="life-info-summary" data-preview="${escapeHtml(preview)}" data-full="${escapeHtml(summary)}" style="font-size:15px;color:var(--warm-gray);line-height:1.65;margin-bottom:6px;white-space:pre-line;">${escapeHtml(preview)}</div>
         ${showToggle ? `<span class="life-info-summary-toggle" onclick="toggleNewsSummary(this)">${t('newsSummaryExpand')}</span>` : ''}
         <div class="card-sub-row" style="margin-bottom:${url ? '10px' : '4px'};">
           ${_likeButtonHtml('news', item.id)}
