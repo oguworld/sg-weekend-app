@@ -102,12 +102,20 @@ const CITY_CONFIG = {
       // KAMO CONSULTANCY(東南アジア各国のビジネスニュース、日本語)。他国の記事が混ざるため題名の「【シンガポール」で絞り、
       // フィードの説明文が短い(約114字)ため本文(content:encoded)の先頭350字を要約の材料にする(長く渡すと要約が長くなる)
       { url: 'https://kamobs.com/feed', name: 'KAMO', titleIncludes: '【シンガポール', useFullContent: true },
-      // COCOA'S BLOG(Hatenaブログ、SG在住日本人の個人ブログ。設計書264)。カテゴリは下記filterAndSaveLifeInfo()内で
-      // source==='COCOA'の採用記事を無条件でblogに上書きする(Haikuには採否のみ判定させるハイブリッド方式)。
+      // 個人ブログ各種(SG在住日本人。設計書264)。カテゴリは下記filterAndSaveLifeInfo()内でBLOG_SOURCE_NAMESに
+      // 含まれるsourceの採用記事を無条件でblogに上書きする(Haikuには採否のみ判定させるハイブリッド方式)。
       // Hatenaブログは<description>に目次(<ul class="table-of-contents">)や埋め込みブログカード(<iframe class="embed-card">+
       // <cite class="hatena-citation">)のノイズが混入するため、useFullContent:trueでcontent:encodedを使い、
       // stripBlogNoiseHtml()で目次・embed-cardブロックを除去してから350字に切り詰める。
       { url: 'https://www.kokoasan.com/rss', name: 'COCOA', useFullContent: true, stripBlogNoise: true },
+      // 食いしん坊OL Lilyの食い倒れシンガポールリターンズ(Hatenaブログ、グルメ中心)。COCOAと同じHatena基盤で
+      // 同種のノイズ(embed-card/hatena-citation)が確認されたため同じオプションを使う。
+      { url: 'https://lilysingaporereturns.hatenablog.com/rss', name: 'Lily', useFullContent: true, stripBlogNoise: true },
+      // KAKOの子育て日記(Amebaブログ、子育て・グルメ・旅行)。Amebaブログ特有のアフィリエイト埋め込み
+      // (ogpCard_root/pickCreative_root、入れ子div構造のためstripBlogNoiseHtmlの単純な正規表現では
+      // 安全に除去できない)が確認されたが、useFullContentは使わずcontentSnippet(rss-parserの自動タグ除去)
+      // に任せる。他の大半のソースと同じデフォルト動作。要約品質に問題が出た場合は専用の除去処理を検討する。
+      { url: 'https://ameblo.jp/kakoveryvernis/rss20.xml', name: 'KAKO' },
     ],
   },
 };
@@ -455,9 +463,9 @@ ${candidateList}
 }
 
 // ─── ソース起点のカテゴリ強制上書き（設計書264、ハイブリッド方式） ────────────
-// Haikuには既存カテゴリの採否判定のみを委ね、個人ブログソース（COCOA）の採用記事は
+// Haikuには既存カテゴリの採否判定のみを委ね、個人ブログソース（COCOA/Lily/KAKO）の採用記事は
 // 無条件でblogに上書きする。Haiku側の instructionText（カテゴリ列挙）自体は変更しない。
-const BLOG_SOURCE_NAMES = new Set(['COCOA']);
+const BLOG_SOURCE_NAMES = new Set(['COCOA', 'Lily', 'KAKO']);
 function applySourceCategoryOverride(category, original) {
   if (original && BLOG_SOURCE_NAMES.has(original.source)) return 'blog';
   return category;
