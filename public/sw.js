@@ -1,5 +1,5 @@
 // ─── Service Worker for 今週末どこいく？SG ───
-const CACHE_NAME = 'sg-weekend-v1178';
+const CACHE_NAME = 'sg-weekend-v1179';
 const STATIC_ASSETS = [
   '/manifest.json',
   '/app.css',

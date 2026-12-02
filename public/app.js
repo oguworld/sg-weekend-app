@@ -1255,7 +1255,7 @@
               </div>`;
           })()}
             ${displayContent ? `<p style="font-size:15px;color:var(--warm-gray);line-height:1.65;margin-bottom:10px;line-break:strict;">${_noBreakJa(displayContent)}</p>` : ''}
-            <div class="card-sub-row">
+            <div class="card-action-band">
               ${_likeButtonHtml('event', e.id)}
               ${pinLinkHtml}
               ${e.url ? `<a href="${e.url}" target="_blank" rel="noopener" class="card-detail-link">🔗 ${t('articleLink')}</a>` : ''}
@@ -1393,7 +1393,7 @@
         <div style="font-size:16px;font-weight:700;color:var(--midnight);margin-bottom:8px;line-height:1.35;">${title}</div>
         <div class="life-info-summary" data-preview="${escapeHtml(preview)}" data-full="${escapeHtml(summary)}" style="font-size:15px;color:var(--warm-gray);line-height:1.65;margin-bottom:6px;white-space:pre-line;">${escapeHtml(preview)}</div>
         ${showToggle ? `<span class="life-info-summary-toggle" onclick="toggleNewsSummary(this)">${t('newsSummaryExpand')}</span>` : ''}
-        <div class="life-info-action-band">
+        <div class="card-action-band">
           ${_likeButtonHtml('news', item.id)}
           <span class="card-detail-link card-pin-link${getNewsPins()[item.id] ? ' pinned' : ''}" style="cursor:pointer;" onclick="toggleNewsPinById('${item.id}')">📌 ${getNewsPins()[item.id] ? t('pinnedBtn') : t('pinBtn')}</span>
           ${url ? `<a href="${url}" target="_blank" rel="noopener" class="card-detail-link">🔗 ${t('articleLink')}</a>` : ''}

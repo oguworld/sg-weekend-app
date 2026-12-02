@@ -461,20 +461,13 @@
     .card-hero {
       border-radius: var(--radius-card) var(--radius-card) 0 0;
     }
-    .card-sub-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 16px;
-      margin-bottom: 4px;
-    }
     /* 設計書265(改): くらしカードの要約は最初の句点までをプレビュー表示し、「続きを読む」トグルで
        全文に差し替える（JS側でtextContentを直接書き換えるため行クランプは不要。おでかけ側のカードには使わない） */
-    /* くらしカードのいいね・ピン留め・元記事を見るは、要約/「続きを読む」エリアとの境目を
-       はっきりさせるため、罫線で区切ったカード最下部の帯に横並び右寄せで配置する
-       （おでかけ側のカードには使わない）。.spot-card側のpadding(14px)・border-radius(var(--radius-card))・
-       overflow:hiddenを前提に、左右下のネガティブマージンでカード端まで広げる（.ending-soon-bannerと同じ手法） */
-    .life-info-action-band {
+    /* いいね・ピン留め・元記事を見るの行は、本文エリアとの境目をはっきりさせるため、罫線で区切った
+       カード最下部の帯に横並び右寄せで配置する（くらし・おでかけ両方のカードで使用）。
+       .spot-card/.card-body側のpadding(14px)・border-radius(var(--radius-card))・overflow:hiddenを
+       前提に、左右下のネガティブマージンでカード端まで広げる（.ending-soon-bannerと同じ手法） */
+    .card-action-band {
       display: flex;
       align-items: center;
       justify-content: flex-end;
