@@ -476,6 +476,9 @@
     .spot-card.expanded .life-info-summary {
       -webkit-line-clamp: unset;
       overflow: visible;
+      /* 要約内の\n\n(段落区切り)は展開時だけ改行として見せる。3行クランプ中にそのまま適用すると
+         空行がプレビューの貴重な3行分を消費してしまうため、折りたたみ時はwhite-space既定(normal)のまま */
+      white-space: pre-line;
     }
     /* いいね・ピン留め・元記事を見るの行は、本文エリアとの境目をはっきりさせるため、罫線で区切った
        カード最下部の帯に横並び右寄せで配置する（くらし・おでかけ両方のカードで使用）。
