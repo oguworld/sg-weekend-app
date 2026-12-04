@@ -1361,9 +1361,9 @@
       if (toggleLink) toggleLink.textContent = expanded ? t('newsSummaryCollapse') : t('newsSummaryExpand');
     }
 
-    // 3行で収まる見込みが高い短文では「続きを読む」リンク自体を出さない簡易判定
-    // (カード本文幅での目安、1行あたり約29字×3行≒87字)
-    const NEWS_SUMMARY_EXPAND_THRESHOLD = 90;
+    // 4行で収まる見込みが高い短文では「続きを読む」リンク自体を出さない簡易判定
+    // (カード本文幅での目安、1行あたり約29字×4行≒116字)
+    const NEWS_SUMMARY_EXPAND_THRESHOLD = 120;
 
     function _lifeInfoCardHtml(item) {
       const title = item.title || '';
