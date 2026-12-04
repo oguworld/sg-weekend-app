@@ -1,6 +1,6 @@
 {
   "name": "odenavi-ios",
-  "version": "2.0",
+  "version": "2.1",
   "description": "SG在住Navi iOS App (Capacitor)",
   "private": true,
   "scripts": {

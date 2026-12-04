@@ -1,6 +1,6 @@
 {
   "name": "odenavi-android",
-  "version": "2.0",
+  "version": "2.1",
   "description": "SG在住Navi Android App (Capacitor)",
   "private": true,
   "scripts": {
