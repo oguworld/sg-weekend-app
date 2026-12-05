@@ -1361,10 +1361,10 @@
       if (toggleLink) toggleLink.textContent = expanded ? t('newsSummaryCollapse') : t('newsSummaryExpand');
     }
 
-    // 4行で収まる見込みが高い短文では「続きを読む」リンク自体を出さない簡易判定
-    // (カード本文幅での目安、1行あたり約29字×4行≒116字)
-    const NEWS_SUMMARY_EXPAND_THRESHOLD = 120;
-
+    // 「続きを読む」リンクの要否は文字数の目安では判定しない(端末の画面幅・フォント設定によって
+    // 実際に4行に収まるかが変わり、見積りを誤ると展開手段が無いままテキストが切れて二度と読めなくなる
+    // 事故が起きるため、2026-12-05に文字数しきい値方式から実測方式へ変更)。常にトグルをDOMには用意し、
+    // 描画後に_adjustNewsSummaryToggles()が実際のscrollHeight/clientHeightを比較して要不要を決める
     function _lifeInfoCardHtml(item) {
       const title = item.title || '';
       const summary = item.summary || '';
@@ -1373,7 +1373,6 @@
       const catLabel = catKey ? t(catKey) : '';
       const url = (item.sourceUrl || '').replace(/'/g, '&#39;');
       const newRibbon = _lifeInfoNewRibbonHtml(item);
-      const showToggle = summary.length >= NEWS_SUMMARY_EXPAND_THRESHOLD;
       return `<div class="spot-card" style="padding:14px;">
         ${newRibbon}
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;color:var(--warm-gray);">
@@ -1382,8 +1381,8 @@
           <span>${dateStr}</span>
         </div>
         <div style="font-size:16px;font-weight:700;color:var(--midnight);margin-bottom:8px;line-height:1.35;">${title}</div>
-        <div class="life-info-summary"${showToggle ? ' style="cursor:pointer;" onclick="toggleNewsSummary(this)"' : ''}>${escapeHtml(summary)}</div>
-        ${showToggle ? `<span class="life-info-summary-toggle" onclick="toggleNewsSummary(this)">${t('newsSummaryExpand')}</span>` : ''}
+        <div class="life-info-summary" style="cursor:pointer;" onclick="toggleNewsSummary(this)">${escapeHtml(summary)}</div>
+        <span class="life-info-summary-toggle" onclick="toggleNewsSummary(this)">${t('newsSummaryExpand')}</span>
         <div class="card-action-band">
           ${_likeButtonHtml('news', item.id)}
           <span class="card-detail-link card-pin-link${getNewsPins()[item.id] ? ' pinned' : ''}" style="cursor:pointer;" onclick="toggleNewsPinById('${item.id}')">📌 ${getNewsPins()[item.id] ? t('pinnedBtn') : t('pinBtn')}</span>
@@ -1487,6 +1486,22 @@
       }
       if (empty) empty.style.display = 'none';
       list.innerHTML = filtered.map(_lifeInfoCardHtml).join('');
+      requestAnimationFrame(() => _adjustNewsSummaryToggles(list));
+    }
+
+    // 「続きを読む」リンクの表示要否を、文字数の見積りではなく実際のレイアウトで判定する
+    // (.life-info-summaryは折りたたみ中-webkit-line-clamp:4で縦方向が切り詰められるため、
+    // scrollHeightがclientHeightを上回っていれば実際に4行を超えて省略記号で切れている=トグルが必要)。
+    // 展開中(.expanded)のカードはクランプ自体が解除されているため対象外にする
+    function _adjustNewsSummaryToggles(container) {
+      if (!container) return;
+      container.querySelectorAll('.spot-card').forEach(card => {
+        if (card.classList.contains('expanded')) return;
+        const body = card.querySelector('.life-info-summary');
+        const toggle = card.querySelector('.life-info-summary-toggle');
+        if (!body || !toggle) return;
+        toggle.style.display = (body.scrollHeight > body.clientHeight + 1) ? 'block' : 'none';
+      });
     }
 
     // ボトムナビでくらしタブを開くたびに「続きを読む」展開状態をリセットする。renderNewsList()は
@@ -2646,6 +2661,7 @@
         return;
       }
       container.innerHTML = entries.map(_lifeInfoCardHtml).join('');
+      requestAnimationFrame(() => _adjustNewsSummaryToggles(container));
       _updatePinsScreenEmptyState();
     }
 
