@@ -1495,12 +1495,25 @@
     // 展開中(.expanded)のカードはクランプ自体が解除されているため対象外にする
     function _adjustNewsSummaryToggles(container) {
       if (!container) return;
+      // はみ出しが半行未満(約13px、15px×1.65行高の半分)の僅かな量なら、「続きを読む」という
+      // 大げさな導線を出さずにクランプ自体を解除して数文字だけそのまま見せる(ユーザー指摘:
+      // 「隠れてる1行とかのために続きを読むがあるのは変」)。十分な隠れ量がある場合だけトグルを出す
+      const MARGINAL_OVERFLOW_PX = 13;
       container.querySelectorAll('.spot-card').forEach(card => {
         if (card.classList.contains('expanded')) return;
         const body = card.querySelector('.life-info-summary');
         const toggle = card.querySelector('.life-info-summary-toggle');
         if (!body || !toggle) return;
-        toggle.style.display = (body.scrollHeight > body.clientHeight + 1) ? 'block' : 'none';
+        const excess = body.scrollHeight - body.clientHeight;
+        if (excess <= 1) {
+          toggle.style.display = 'none';
+        } else if (excess <= MARGINAL_OVERFLOW_PX) {
+          body.style.webkitLineClamp = 'unset';
+          body.style.overflow = 'visible';
+          toggle.style.display = 'none';
+        } else {
+          toggle.style.display = 'block';
+        }
       });
     }
 
