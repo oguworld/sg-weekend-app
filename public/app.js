@@ -1490,8 +1490,8 @@
     }
 
     // 「続きを読む」リンクの表示要否を、文字数の見積りではなく実際のレイアウトで判定する
-    // (.life-info-summaryは折りたたみ中-webkit-line-clamp:5で縦方向が切り詰められるため、
-    // scrollHeightがclientHeightを上回っていれば実際に5行を超えて省略記号で切れている=トグルが必要)。
+    // (.life-info-summaryは折りたたみ中-webkit-line-clamp:4で縦方向が切り詰められるため、
+    // scrollHeightがclientHeightを上回っていれば実際に4行を超えて省略記号で切れている=トグルが必要)。
     // 展開中(.expanded)のカードはクランプ自体が解除されているため対象外にする
     function _adjustNewsSummaryToggles(container) {
       if (!container) return;
